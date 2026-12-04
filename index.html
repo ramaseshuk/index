@@ -1,3 +1,6 @@
+
+ICT_Student_Issues_Actions_Report.html
+100%
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +62,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
 
     <!-- KPI Metric Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+    <section id="kpiSection" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
       
       <!-- Total Tickets Card -->
       <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
@@ -100,7 +103,7 @@
       <div class="p-5 border-b border-slate-200 dark:border-slate-700 space-y-4">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">IT Actions Records</h3>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">ICT Student Issues &amp; Actions Report</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Transformed view with ticket reference updates and app issue consolidation</p>
           </div>
           
@@ -110,19 +113,12 @@
               <input type="text" id="searchInput" oninput="filterData()" placeholder="Search student, action..." class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
             </div>
 
-            <!-- Class Filter -->
-            <select id="classFilter" onchange="filterData()" class="w-full sm:w-auto px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
-              <option value="">All Classes</option>
-            </select>
-
-            <!-- Issue Type Filter -->
-            <select id="issueFilter" onchange="filterData()" class="w-full sm:w-auto px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
-              <option value="">All Issue Types</option>
-            </select>
           </div>
         </div>
       </div>
 
+      <!-- Results: hidden until at least one search parameter is supplied -->
+      <div id="resultsContainer" class="hidden">
       <!-- Table Structure -->
       <div class="overflow-x-auto">
         <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300">
@@ -166,6 +162,7 @@
           Data transformed successfully
         </div>
       </div>
+      </div><!-- /resultsContainer -->
 
     </section>
 
@@ -282,27 +279,11 @@
     // Initialize Dashboard
     function initDashboard() {
       currentDataset = transformData(rawDataset);
-      populateFilterDropdowns();
       filterData();
       attemptLiveSync();
     }
 
-    // Populate Filter Select Boxes
-    function populateFilterDropdowns() {
-      const classSelect = document.getElementById('classFilter');
-      const issueSelect = document.getElementById('issueFilter');
-
-      const classes = [...new Set(currentDataset.map(item => item['Class']).filter(Boolean))].sort();
-      const issues = [...new Set(currentDataset.map(item => item['Type of Issue']).filter(Boolean))].sort();
-
-      classSelect.innerHTML = '<option value="">All Classes</option>' + 
-        classes.map(c => `<option value="${c}">${c}</option>`).join('');
-
-      issueSelect.innerHTML = '<option value="">All Issue Types</option>' + 
-        issues.map(i => `<option value="${i}">${i}</option>`).join('');
-    }
-
-    // Render Table Rows
+        // Render Table Rows
     function renderTable(data) {
       const tbody = document.getElementById('tableBody');
       tbody.innerHTML = '';
@@ -364,18 +345,30 @@
 
     // Filter Functionality
     function filterData() {
-      const searchValue = document.getElementById('searchInput').value.toLowerCase();
-      const classValue = document.getElementById('classFilter').value;
-      const issueValue = document.getElementById('issueFilter').value;
+      const searchValue = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      // The text search box is the only search parameter.
+      // Keep it visible and show dashboard results only when it contains a search term.
+      const hasSearchParameters = searchValue !== '';
+
+      document.getElementById('kpiSection')
+        .classList.toggle('hidden', !hasSearchParameters);
+      document.getElementById('resultsContainer')
+        .classList.toggle('hidden', !hasSearchParameters);
+
+      if (!hasSearchParameters) {
+        filteredDataset = [];
+        document.getElementById('tableBody').innerHTML = '';
+        document.getElementById('showingCount').textContent = '0';
+        document.getElementById('totalCount').textContent = currentDataset.length.toString();
+        return;
+      }
 
       filteredDataset = currentDataset.filter(item => {
         const matchesSearch = Object.values(item).some(val => 
           val && val.toString().toLowerCase().includes(searchValue)
         );
-        const matchesClass = !classValue || item['Class'] === classValue;
-        const matchesIssue = !issueValue || item['Type of Issue'] === issueValue;
-
-        return matchesSearch && matchesClass && matchesIssue;
+        return matchesSearch;
       });
 
       if (sortColumn) {
@@ -424,8 +417,7 @@
           syncBtn.textContent = 'Refresh Data';
           if (results.data && results.data.length > 0) {
             currentDataset = transformData(results.data);
-            populateFilterDropdowns();
-            filterData();
+                  filterData();
             document.getElementById('statusIndicator').textContent = 'Live synced with Google Sheet';
           }
         },
@@ -444,8 +436,7 @@
         complete: function(results) {
           if (results.data && results.data.length > 0) {
             currentDataset = transformData(results.data);
-            populateFilterDropdowns();
-            filterData();
+                  filterData();
           }
         }
       });
@@ -481,3 +472,4 @@
   </script>
 </body>
 </html>
+Displaying ICT_Student_Issues_Actions_Report.html.
