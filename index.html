@@ -293,38 +293,37 @@ ICT_Student_Issues_Actions_Report.html
 
     // Filter Functionality 
     function filterData() {
-    const searchValue =
+      const searchValue =
         document.getElementById('searchInput')
         .value.trim()
         .toLowerCase();
 
-    const hasSearchParameters = searchValue !== '';
+      const hasSearchParameters = searchValue !== '';
 
-      document.getElementById('resultsContainer')
+        document.getElementById('resultsContainer')
         .classList.toggle('hidden', !hasSearchParameters);
+    
+        if (!hasSearchParameters) {
+            filteredDataset = [];
+            document.getElementById('tableBody').innerHTML = '';
+            document.getElementById('showingCount').textContent = '0';
+            document.getElementById('totalCount').textContent =
+                currentDataset.length.toString();
+            return;
+        }
+    
+        filteredDataset = currentDataset.filter(item => {
+          const matchesSearch = Object.values(item).some(val => 
+            val && val.toString().toLowerCase().includes(searchValue)
+          );
+          return matchesSearch;
+        });
 
-    if (!hasSearchParameters) {
-        filteredDataset = [];
-        document.getElementById('tableBody').innerHTML = '';
-        document.getElementById('showingCount').textContent = '0';
-        document.getElementById('totalCount').textContent =
-            currentDataset.length.toString();
-        return;
-    }
-    }
-      filteredDataset = currentDataset.filter(item => {
-        const matchesSearch = Object.values(item).some(val => 
-          val && val.toString().toLowerCase().includes(searchValue)
-        );
-        return matchesSearch;
-      });
-
-      if (sortColumn) {
-        applySort();
-      } else {
-        renderTable(filteredDataset);
-      }
-      updateKPIs(filteredDataset);
+          if (sortColumn) {
+            applySort();
+          } else {
+            renderTable(filteredDataset);
+          }
     }
 
     // Sorting Functionality
