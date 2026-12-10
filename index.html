@@ -291,27 +291,27 @@ ICT_Student_Issues_Actions_Report.html
       document.getElementById('totalCount').textContent = currentDataset.length.toString();
     }
 
-    // Filter Functionality
+    // Filter Functionality 
     function filterData() {
-      const searchValue = document.getElementById('searchInput').value.trim().toLowerCase();
+    const searchValue =
+        document.getElementById('searchInput')
+        .value.trim()
+        .toLowerCase();
 
-      // The text search box is the only search parameter.
-      // Keep it visible and show dashboard results only when it contains a search term.
-      const hasSearchParameters = searchValue !== '';
+    const hasSearchParameters = searchValue !== '';
 
-      document.getElementById('kpiSection')
-        .classList.toggle('hidden', !hasSearchParameters);
       document.getElementById('resultsContainer')
         .classList.toggle('hidden', !hasSearchParameters);
 
-      if (!hasSearchParameters) {
+    if (!hasSearchParameters) {
         filteredDataset = [];
         document.getElementById('tableBody').innerHTML = '';
         document.getElementById('showingCount').textContent = '0';
-        document.getElementById('totalCount').textContent = currentDataset.length.toString();
+        document.getElementById('totalCount').textContent =
+            currentDataset.length.toString();
         return;
-      }
-
+    }
+    }
       filteredDataset = currentDataset.filter(item => {
         const matchesSearch = Object.values(item).some(val => 
           val && val.toString().toLowerCase().includes(searchValue)
