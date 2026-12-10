@@ -291,29 +291,6 @@ ICT_Student_Issues_Actions_Report.html
       document.getElementById('totalCount').textContent = currentDataset.length.toString();
     }
 
-    // Update Top KPI Cards
-    function updateKPIs(data) {
-      document.getElementById('kpiTotal').textContent = currentDataset.length;
-
-      const passwordResets = currentDataset.filter(d => 
-        (d['Type of Issue'] && d['Type of Issue'].toLowerCase().includes('password'))
-      ).length;
-      document.getElementById('kpiPassword').textContent = passwordResets;
-
-      const ipadIssuesCount = currentDataset.filter(d => 
-        d['IPAD Issue'] && d['IPAD Issue'] !== ''
-      ).length;
-      document.getElementById('kpiIpad').textContent = ipadIssuesCount;
-
-      const appRequestsCount = currentDataset.filter(d => 
-        d['App Name'] && d['App Name'] !== ''
-      ).length;
-      document.getElementById('kpiApp').textContent = appRequestsCount;
-
-      const actions = new Set(currentDataset.map(d => d['Actions']).filter(c => c && c !== '-'));
-      document.getElementById('kpiActions').textContent = actions.size;
-    }
-
     // Filter Functionality
     function filterData() {
       const searchValue = document.getElementById('searchInput').value.trim().toLowerCase();
