@@ -222,7 +222,7 @@ ICT_Student_Issues_Actions_Report.html
     let sortColumn = '';
     let sortAscending = true;
 
-    // Apply Transformation Rules:
+ // Apply Transformation Rules:
     function transformData(rawRows) {
       return rawRows.map(row => {
         const rowObj = { ...row };
@@ -237,7 +237,7 @@ ICT_Student_Issues_Actions_Report.html
 
         if (ticketNum && ticketNum !== '') {
           cleanObj['Student Name'] = ticketNum;
-          // cleanObj['Class'] = '-';
+          cleanObj['Class'] = '-';
         }
 
         if (appIssue && appIssue !== '') {
@@ -250,6 +250,8 @@ ICT_Student_Issues_Actions_Report.html
         return cleanObj;
       });
     }
+    
+    
 
     // Initialize Dashboard
     function initDashboard() {
