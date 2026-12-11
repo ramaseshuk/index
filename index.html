@@ -312,13 +312,18 @@ ICT_Student_Issues_Actions_Report.html
             return;
         }
     
-        filteredDataset = currentDataset.filter(item => {
-          const matchesSearch = Object.values(item).some(val => 
-            val && val.toString().toLowerCase().includes(searchValue)
-          );
-          return matchesSearch;
-        });
+      //  filteredDataset = currentDataset.filter(item => {
+      //    const matchesSearch = Object.values(item).some(val => 
+      //      val && val.toString().toLowerCase().includes(searchValue)
+      //   );
+      //    return matchesSearch;
+      //  });
 
+       filteredDataset = currentDataset.filter(item => {
+        const studentName = (item["Student Name"] || "").toLowerCase();
+        return studentName.includes(searchValue);
+      });
+      
           if (sortColumn) {
             applySort();
           } else {
