@@ -256,24 +256,25 @@ ICT_Student_Issues_Actions_Report.html
     return cleanObj;
   });
 }
-    
-    
- // Apply Transformation Rules:
+
+    // Apply Transformation Rules:
     function transformData(rawRows) {
       return rawRows.map(row => {
-        const rowObj = { ...row };
-
         const cleanObj = {};
-        for (let k in rowObj) {
-          cleanObj[k.trim()] = rowObj[k] ? rowObj[k].toString().trim() : '';
+        for (let k in row) {
+          cleanObj[k.trim()] = row[k] ? row[k].toString().trim() : '';
         }
+
+        // Map the Google Sheet's full Class column header to 'Class'
+        cleanObj['Class'] = cleanObj['Class (example 1D, 2G, 3E1, 4A2)'] || cleanObj['Class'] || '';
 
         const ticketNum = cleanObj['Ticket Number'];
         const appIssue = cleanObj['Type of App Issue'];
 
         if (ticketNum && ticketNum !== '') {
           cleanObj['Student Name'] = ticketNum;
-          //cleanObj['Class'] = '-';
+          // Uncomment the line below if you want to hide Class on password reset tickets:
+          // cleanObj['Class'] = '-';
         }
 
         if (appIssue && appIssue !== '') {
@@ -287,7 +288,7 @@ ICT_Student_Issues_Actions_Report.html
       });
     }
     
-    
+ 
 
     // Initialize Dashboard
     function initDashboard() {
@@ -441,6 +442,8 @@ function filterData() {
       });
     }
 
+
+    
     // Export Transformed Data as CSV
     function exportCSV() {
       if (!currentDataset || currentDataset.length === 0) return;
