@@ -222,6 +222,42 @@ ICT_Student_Issues_Actions_Report.html
     let sortColumn = '';
     let sortAscending = true;
 
+    function transformData(rawRows) {
+  if (rawRows.length > 0) {
+    console.log("Google Sheet Columns:", Object.keys(rawRows[0]));
+  }
+
+  return rawRows.map(row => {
+    const cleanObj = {};
+    for (let k in row) {
+      cleanObj[k.trim()] = row[k] ? row[k].toString().trim() : '';
+    }
+
+    // Match 'Class' case-insensitively
+    const classKey = Object.keys(cleanObj).find(k => k.toLowerCase() === 'class');
+    if (classKey) {
+      cleanObj['Class'] = cleanObj[classKey];
+    }
+
+    const ticketNum = cleanObj['Ticket Number'];
+    const appIssue = cleanObj['Type of App Issue'];
+
+    if (ticketNum && ticketNum !== '') {
+      cleanObj['Student Name'] = ticketNum;
+    }
+
+    if (appIssue && appIssue !== '') {
+      cleanObj['Type of Issue'] = appIssue;
+    }
+
+    delete cleanObj['Ticket Number'];
+    delete cleanObj['Type of App Issue'];
+
+    return cleanObj;
+  });
+}
+    
+    
  // Apply Transformation Rules:
     function transformData(rawRows) {
       return rawRows.map(row => {
