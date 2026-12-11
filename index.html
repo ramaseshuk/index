@@ -68,7 +68,6 @@ ICT_Student_Issues_Actions_Report.html
           </div> -->
           <div class="flex flex-col sm:flex-row items-center gap-3">
 
-    
 <!-- Search Box -->
 <div class="w-full sm:w-64">
     <input type="text"
@@ -80,6 +79,7 @@ ICT_Student_Issues_Actions_Report.html
         Please enter at least 4 characters.
     </p>
 </div>
+
     <!-- Submit Button -->
     <button id="searchBtn"
             onclick="filterData()"
@@ -294,9 +294,8 @@ ICT_Student_Issues_Actions_Report.html
       document.getElementById('showingCount').textContent = data.length.toString();
       document.getElementById('totalCount').textContent = currentDataset.length.toString();
     }
-
-    // Filter Functionality 
-  function filterData() {
+// Filter Functionality 
+function filterData() {
   const searchInput = document.getElementById('searchInput');
   const searchError = document.getElementById('searchError');
   const searchValue = searchInput.value.trim().toLowerCase();
@@ -339,6 +338,7 @@ ICT_Student_Issues_Actions_Report.html
     renderTable(filteredDataset);
   }
 }
+   
     
     // Sorting Functionality
     function sortTable(columnName) {
