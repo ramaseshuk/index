@@ -68,14 +68,18 @@ ICT_Student_Issues_Actions_Report.html
           </div> -->
           <div class="flex flex-col sm:flex-row items-center gap-3">
 
-    <!-- Search Box -->
-    <div class="w-full sm:w-64">
-        <input type="text"
-               id="searchInput"
-               placeholder="Search with your name, secret code"
-               class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
-    </div>
-
+    
+<!-- Search Box -->
+<div class="w-full sm:w-64">
+    <input type="text"
+           id="searchInput"
+           minlength="5"
+           placeholder="Search with your name, secret code"
+           class="w-full px-3.5 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-800 dark:text-slate-100">
+    <p id="searchError" class="hidden text-xs text-red-500 mt-1">
+        Please enter at least 5 characters.
+    </p>
+</div>
     <!-- Submit Button -->
     <button id="searchBtn"
             onclick="filterData()"
@@ -292,45 +296,50 @@ ICT_Student_Issues_Actions_Report.html
     }
 
     // Filter Functionality 
-    function filterData() {
-      const searchValue =
-        document.getElementById('searchInput')
-        .value.trim()
-        .toLowerCase();
+  function filterData() {
+  const searchInput = document.getElementById('searchInput');
+  const searchError = document.getElementById('searchError');
+  const searchValue = searchInput.value.trim().toLowerCase();
 
-      const hasSearchParameters = searchValue !== '';
+  // Check if input is non-empty but shorter than 5 characters
+  if (searchValue.length > 0 && searchValue.length < 5) {
+    searchError.classList.remove('hidden');
+    document.getElementById('resultsContainer').classList.add('hidden');
+    filteredDataset = [];
+    document.getElementById('tableBody').innerHTML = '';
+    document.getElementById('showingCount').textContent = '0';
+    return;
+  }
 
-        document.getElementById('resultsContainer')
-        .classList.toggle('hidden', !hasSearchParameters);
+  // Hide error message if valid or empty
+  searchError.classList.add('hidden');
+
+  const hasSearchParameters = searchValue.length >= 5;
+
+  document.getElementById('resultsContainer')
+    .classList.toggle('hidden', !hasSearchParameters);
+
+  if (!hasSearchParameters) {
+    filteredDataset = [];
+    document.getElementById('tableBody').innerHTML = '';
+    document.getElementById('showingCount').textContent = '0';
+    document.getElementById('totalCount').textContent =
+      currentDataset.length.toString();
+    return;
+  }
+
+  filteredDataset = currentDataset.filter(item => {
+    const studentName = (item["Student Name"] || "").toLowerCase();
+    return studentName.includes(searchValue);
+  });
+
+  if (sortColumn) {
+    applySort();
+  } else {
+    renderTable(filteredDataset);
+  }
+}
     
-        if (!hasSearchParameters) {
-            filteredDataset = [];
-            document.getElementById('tableBody').innerHTML = '';
-            document.getElementById('showingCount').textContent = '0';
-            document.getElementById('totalCount').textContent =
-                currentDataset.length.toString();
-            return;
-        }
-    
-      //  filteredDataset = currentDataset.filter(item => {
-      //    const matchesSearch = Object.values(item).some(val => 
-      //      val && val.toString().toLowerCase().includes(searchValue)
-      //   );
-      //    return matchesSearch;
-      //  });
-
-       filteredDataset = currentDataset.filter(item => {
-        const studentName = (item["Student Name"] || "").toLowerCase();
-        return studentName.includes(searchValue);
-      });
-      
-          if (sortColumn) {
-            applySort();
-          } else {
-            renderTable(filteredDataset);
-          }
-    }
-
     // Sorting Functionality
     function sortTable(columnName) {
       if (sortColumn === columnName) {
