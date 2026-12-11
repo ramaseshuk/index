@@ -302,7 +302,7 @@ ICT_Student_Issues_Actions_Report.html
   const searchValue = searchInput.value.trim().toLowerCase();
 
   // Check if input is non-empty but shorter than 4 characters
-  if (searchValue.length > 0 && searchValue.length < 5) {
+  if (searchValue.length > 0 && searchValue.length < 4) {
     searchError.classList.remove('hidden');
     document.getElementById('resultsContainer').classList.add('hidden');
     filteredDataset = [];
